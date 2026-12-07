@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EASY MOTO FIX - คู่มือซ่อมมอเตอร์ไซค์</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+
+ <header class="site-header">
+ <nav>
+      <div class="logo"><img src="img/EASY.png" alt="EASYMOTOFIX"></div>
+    <ul class="menu">
+        <li><a href="#หน้าหลัก">หน้าหลัก</a></li>
+        <li><a href="#เกี่ยวกับ">เกี่ยวกับ</a></li>
+        <li><a href="#รายการโปรดของฉัน">รายการโปรดของฉัน</a></li>
+        <li><a href="#รุ่นรถ">รุ่นรถ</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <div class="search-wrap">
+            <input type="text" placeholder="ค้นหารุ่นรถ..." class="search-box" id="desktop-search" autocomplete="off" aria-label="ค้นหารุ่นรถ">
+            <div class="search-results" id="desktop-search-results" hidden></div>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="เมนู">
+            <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="menu-toggle-label">เมนู</span>
+        </button>
+    </div>
+ </nav>
+ <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-drawer-inner">
+        <div class="mobile-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" placeholder="พิมพ์ชื่อรุ่นที่ต้องการค้นหา" id="mobile-search" autocomplete="off" aria-label="พิมพ์ชื่อรุ่นที่ต้องการค้นหา">
+        </div>
+        <div class="search-results" id="mobile-search-results" hidden></div>
+        <ul class="mobile-menu">
+            <li><a href="#หน้าหลัก">หน้าหลัก <span aria-hidden="true">&gt;</span></a></li>
+            <li><a href="#เกี่ยวกับ">เกี่ยวกับ <span aria-hidden="true">&gt;</span></a></li>
+            <li><a href="#รายการโปรดของฉัน">รายการโปรดของฉัน <span aria-hidden="true">&gt;</span></a></li>
+            <li><a href="#รุ่นรถ">รุ่นรถ <span aria-hidden="true">&gt;</span></a></li>
+        </ul>
+    </div>
+ </div>
+ </header>
+
+ <br>
+
+ <div class="slider-container">
+    <div class="slider">
+        <!-- รูปที่ 1 -->
+        <div class="slide active">
+            <img src="img/mo1.jpg" alt="#">
+        </div>
+        <!-- รูปที่ 2 -->
+        <div class="slide">
+            <img src="img/mo2.jpg" alt="#">
+        </div>
+        <!-- รูปที่ 3 -->
+        <div class="slide">
+            <img src="img/mo3.jpg" alt="#">
+        </div>
+    </div>
+
+    <!-- ปุ่มจุดกลมๆ แสดงตำแหน่งด้านล่าง slider -->
+    <div class="dots-container">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+    </div>
+</div>
+
+
+
+
+ 
+ <br>
+ <br>
+ 
+
+
+    <main class="container">
+        <!-- ส่วนแนะนำเว็บ -->
+        <section class="about-section" id="หน้าหลัก">
+            <div class="about-content" id="เกี่ยวกับ">
+                <h2>EASY MOTO FIX คืออะไร?</h2>
+                <p class="about-description">เว็บไซต์คู่มือซ่อมมอเตอร์ไซค์ที่ช่วยให้คุณซ่อมรถได้ด้วยตัวเอง ไม่ต้องพึ่งมือช่าง</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                        <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <h3>เลือกรุ่นรถ</h3>
+                        <p>รองรับหลายยี่ห้อและรุ่น เช่น Honda, Yamaha, Kawasaki, Suzuki</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                        <i class="fa-solid fa-gear"></i>
+                        </div>
+                        <h3>คู่มือซ่อมครบถ้วน</h3>
+                        <p>มีคู่มือการซ่อมที่ละเอียด พร้อมขั้นตอนและเครื่องมือที่ต้องใช้</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                        <i class="fa-solid fa-clipboard"></i>
+                        </div>
+                        <h3>ขั้นตอนชัดเจน</h3>
+                        <p>มีขั้นตอนการซ่อมทีละขั้น พร้อมรูปภาพประกอบที่เข้าใจง่าย</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                        <i class="fa-solid fa-video"></i>
+                        </div>
+                        <h3>วิดีโอแนะนำ</h3>
+                        <p>มีวิดีโอสอนการซ่อมแบบละเอียด ดูแล้วทำตามได้เลย</p>
+                    </div>
+                </div>
+                
+                <div class="services-list">
+                    <h2>บริการที่เรามีให้:</h2>
+                    <ul >
+                        <li><i class="fa-solid fa-square-check"></i>    เปลี่ยนน้ำมันเครื่อง - คู่มือการเปลี่ยนน้ำมันเครื่องแบบละเอียด</li>
+                        <li><i class="fa-solid fa-square-check"></i>    เปลี่ยนผ้าเบรก - วิธีเปลี่ยนผ้าเบรกด้วยตัวเอง</li>
+                        <li><i class="fa-solid fa-square-check"></i>    เปลี่ยนหัวเทียน - คู่มือการเปลี่ยนหัวเทียนแบบง่ายๆ</li>
+                        <li><i class="fa-solid fa-square-check"></i>    และอื่นๆ อีกมากมาย</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนรายการโปรด -->
+        <section class="favorites-section" id="รายการโปรดของฉัน">
+            <h2>รายการโปรดของฉัน</h2>
+            <p class="favorites-hint">กดปุ่ม <i class="fa-solid fa-heart favorites-hint-icon" aria-hidden="true"></i> เพื่อบันทึกรายการโปรด</p>
+            <div class="favorites-grid" id="favorites-grid"></div>
+            <p class="favorites-empty" id="favorites-empty" style="display: none;">ยังไม่มีรายการโปรด</p>
+        </section>
+
+        <!-- ส่วนเลือกรุ่นรถ -->
+        <section class="selection-section" id="brand-section">
+            <h2 id="รุ่นรถ">เลือกรุ่นรถ</h2>
+            <div class="brand-grid">
+                <div class="brand-card" data-brand="honda">
+                    <div class="brand-icon"><img src="img/honda-removebg-preview.png" alt=""></div>  
+                    <h3>Honda</h3>
+                </div>
+                <div class="brand-card" data-brand="yamaha">
+                    <div class="brand-icon"><img src="img/yamaha-logo-design-template-2a186d04b863b074df7c64226ab79f4b_screen-removebg-preview.png" alt=""></div>
+                    <h3>Yamaha</h3>
+                </div>
+                <div class="brand-card" data-brand="kawasaki">
+                    <div class="brand-icon"><img src="img/png-clipart-kawasaki-motorcycles-kawasaki-heavy-industries-motorcycle-engine-kawasaki-ninja-motorcycle-text-logo-thumbnail-removebg-preview.png" alt=""></div>
+                    <h3>Kawasaki</h3>
+                </div>
+                <div class="brand-card" data-brand="suzuki">
+                    <div class="brand-icon"><img src="img/Suzuki-Logo-3-removebg-preview.png" alt=""></div>
+                    <h3>Suzuki</h3>
+                </div>
+                
+            </div>
+        </section>
+        
+
+        <!-- ส่วนเลือกรุ่นย่อย -->
+        <section class="selection-section" id="model-section" style="display: none;">
+            <h2>เลือกรุ่น</h2>
+            <div class="button-group">
+                <button class="back-btn" onclick="goBack('brand')">← กลับ</button>
+                <button class="home-btn" onclick="goHome()">หน้าหลัก</button>
+            </div>
+            <div class="model-grid" id="model-grid"></div>
+        </section>
+
+        <!-- ส่วนเลือกสิ่งที่จะซ่อม -->
+        <section class="selection-section" id="repair-section" style="display: none;">
+            <h2>เลือกสิ่งที่จะซ่อม</h2>
+            <div class="button-group">
+                <button class="back-btn" onclick="goBack('model')">← กลับ</button>
+                <button class="home-btn" onclick="goHome()">หน้าหลัก</button>
+            </div>
+            <div class="repair-grid" id="repair-grid"></div>
+        </section>
+
+        <!-- ส่วนคู่มือการซ่อม -->
+        <section class="guide-section" id="guide-section" style="display: none;">
+            <div class="guide-header">
+                <div class="guide-title-wrapper">
+                    <h2 id="guide-title"></h2>
+                    <img id="guide-bike-image" class="guide-bike-image" src="" alt="">
+                    <button class="favorite-btn" id="guide-favorite-btn" onclick="toggleFavoriteFromGuide()" title="เพิ่ม/ลบรายการโปรด">
+                        <i class="fa-regular fa-heart" id="guide-favorite-icon" aria-hidden="true"></i>
+                        <span id="guide-favorite-text">เพิ่มรายการโปรด</span>
+                    </button>
+                </div>
+                <div class="button-group">
+                    <button class="back-btn" onclick="goBack('repair')">← กลับ</button>
+                    <button class="home-btn" onclick="goHome()">หน้าหลัก</button>
+                </div>
+            </div>
+
+            <!-- เครื่องมือที่ต้องใช้ -->
+            <div class="tools-section">
+                <h3>🛠️ เครื่องมือที่ต้องใช้</h3>
+                <ul class="tools-list" id="tools-list"></ul>
+            </div>
+
+            <!-- วิธีการทำ -->
+            <div class="steps-section">
+                <h3>📋 วิธีการทำ</h3>
+                <div class="steps-container" id="steps-container"></div>
+            </div>
+
+            <!-- วิดีโอแนะนำ -->
+            <div class="video-section">
+                <h3>🎥 วิดีโอแนะนำ</h3>
+                <div class="video-container" id="video-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-image">
+            <img src="img/IMG1.jpg" alt="EASY MOTO FIX">
+        </div>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>เมนู</h4>
+                <ul>
+                    <li><a href="#หน้าหลัก">หน้าหลัก</a></li>
+                    <li><a href="#เกี่ยวกับ">เกี่ยวกับ</a></li>
+                    <li><a href="#รายการโปรดของฉัน">รายการโปรดของฉัน</a></li>
+                    <li><a href="#รุ่นรถ">รุ่นรถ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>บริการ</h4>
+                <ul>
+                    <li><a href="#รุ่นรถ">เปลี่ยนน้ำมันเครื่อง</a></li>
+                    <li><a href="#รุ่นรถ">เปลี่ยนผ้าเบรก</a></li>
+                    <li><a href="#รุ่นรถ">เปลี่ยนหัวเทียน</a></li>
+                    <li><a href="#รุ่นรถ">คู่มือซ่อมมอเตอร์ไซค์</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ติดตามเรา</h4>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-info">
+                <h4><i class="fa-solid fa-shop"></i> EASY MOTO FIX</h4>
+                <p><i class="fa-solid fa-location-dot"></i> เชียงราย ประเทศไทย</p>
+                <p><i class="fa-solid fa-phone"></i> <a href="tel:0829050489">082-905-0486</a></p>
+                <p><i class="fa-solid fa-envelope"></i> <a href="mailto:contact@easymotofix.com">contact@easymotofix.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EASY MOTO FIX - คู่มือซ่อมมอเตอร์ไซค์</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
