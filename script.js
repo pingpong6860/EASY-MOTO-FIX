@@ -2964,12 +2964,10 @@ function showRepairs(brand, modelId) {
         repairCard.className = 'repair-card';
         const isFav = isFavorite(brand, modelId, repair.id);
         repairCard.innerHTML = `
-            <div class="repair-card-content">
-                <h3>${repair.name}</h3>
-                <button class="repair-favorite-btn ${isFav ? 'active' : ''}" data-brand="${brand}" data-model="${modelId}" data-repair-id="${repair.id}" title="${isFav ? 'ลบจากรายการโปรด' : 'เพิ่มรายการโปรด'}">
-                    <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart" aria-hidden="true"></i>
-                </button>
-            </div>
+            <button class="repair-favorite-btn ${isFav ? 'active' : ''}" data-brand="${brand}" data-model="${modelId}" data-repair-id="${repair.id}" title="${isFav ? 'ลบจากรายการโปรด' : 'เพิ่มรายการโปรด'}">
+                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart" aria-hidden="true"></i>
+            </button>
+            <h3>${repair.name}</h3>
         `;
         repairCard.addEventListener('click', (e) => {
             if (e.target.closest('.repair-favorite-btn')) {
@@ -3036,6 +3034,7 @@ function showGuide(brand, modelId, repair) {
         `;
         stepsContainer.appendChild(stepItem);
     });
+    bindStepImageLightbox(stepsContainer);
     
     // แสดงวิดีโอ
     videoContainer.innerHTML = '';
@@ -3333,4 +3332,106 @@ document.addEventListener('DOMContentLoaded', function() {
         startTimer();
     }
 
+    initImageLightbox();
+
 });
+
+const LIGHTBOX_ZOOM_MIN = 1;
+const LIGHTBOX_ZOOM_MAX = 3;
+const LIGHTBOX_ZOOM_STEP = 0.5;
+let lightboxZoom = 1;
+let lightboxLastTap = 0;
+
+function bindStepImageLightbox(container) {
+    if (!container) return;
+    container.querySelectorAll('.step-image').forEach(img => {
+        img.addEventListener('click', () => openImageLightbox(img.src, img.alt));
+    });
+}
+
+function setLightboxZoom(value) {
+    const image = document.getElementById('lightbox-image');
+    lightboxZoom = Math.min(LIGHTBOX_ZOOM_MAX, Math.max(LIGHTBOX_ZOOM_MIN, value));
+    if (image) {
+        image.style.setProperty('--lightbox-zoom', String(lightboxZoom));
+    }
+}
+
+function openImageLightbox(src, alt) {
+    const lightbox = document.getElementById('image-lightbox');
+    const image = document.getElementById('lightbox-image');
+    if (!lightbox || !image || !src) return;
+    image.src = src;
+    image.alt = alt || '';
+    setLightboxZoom(1);
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+}
+
+function closeImageLightbox() {
+    const lightbox = document.getElementById('image-lightbox');
+    const image = document.getElementById('lightbox-image');
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    if (image) image.src = '';
+    setLightboxZoom(1);
+    document.body.style.overflow = '';
+}
+
+function initImageLightbox() {
+    const lightbox = document.getElementById('image-lightbox');
+    const image = document.getElementById('lightbox-image');
+    const zoomIn = document.getElementById('lightbox-zoom-in');
+    const zoomOut = document.getElementById('lightbox-zoom-out');
+    if (!lightbox || !image) return;
+
+    lightbox.addEventListener('click', (e) => {
+        if (e.target.closest('[data-lightbox-close="true"]') && e.target !== image) {
+            closeImageLightbox();
+        }
+    });
+
+    if (zoomIn) {
+        zoomIn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setLightboxZoom(lightboxZoom + LIGHTBOX_ZOOM_STEP);
+        });
+    }
+    if (zoomOut) {
+        zoomOut.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setLightboxZoom(lightboxZoom - LIGHTBOX_ZOOM_STEP);
+        });
+    }
+
+    let lightboxUsedTouch = false;
+
+    function handleImageDoubleTap(e) {
+        e.stopPropagation();
+        const now = Date.now();
+        if (now - lightboxLastTap < 300) {
+            e.preventDefault();
+            setLightboxZoom(lightboxZoom > 1 ? 1 : 2);
+        }
+        lightboxLastTap = now;
+    }
+
+    image.addEventListener('touchend', (e) => {
+        lightboxUsedTouch = true;
+        handleImageDoubleTap(e);
+    });
+    image.addEventListener('click', (e) => {
+        if (lightboxUsedTouch) {
+            lightboxUsedTouch = false;
+            e.stopPropagation();
+            return;
+        }
+        handleImageDoubleTap(e);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.hidden) {
+            closeImageLightbox();
+        }
+    });
+}

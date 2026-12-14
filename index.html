@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EASY MOTO FIX - คู่มือซ่อมมอเตอร์ไซค์</title>
     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -267,6 +270,20 @@
             <p>&copy; 2026 EASY MOTO FIX - คู่มือซ่อมมอเตอร์ไซค์</p>
         </div>
     </footer>
+
+    <div id="image-lightbox" class="image-lightbox" hidden>
+        <div class="lightbox-backdrop" data-lightbox-close="true"></div>
+        <div class="lightbox-frame" role="dialog" aria-modal="true" aria-label="ดูรูปขนาดใหญ่">
+            <button type="button" class="lightbox-close" data-lightbox-close="true" aria-label="ปิด">&times;</button>
+            <div class="lightbox-zoom-controls">
+                <button type="button" id="lightbox-zoom-in" aria-label="ซูมเข้า">+</button>
+                <button type="button" id="lightbox-zoom-out" aria-label="ซูมออก">−</button>
+            </div>
+            <div class="lightbox-stage" id="lightbox-stage" data-lightbox-close="true">
+                <img id="lightbox-image" src="" alt="" draggable="false">
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
